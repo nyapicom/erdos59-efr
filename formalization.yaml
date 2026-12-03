@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The number of graphs without a fixed non-bipartite subgraph: the Erdős–Frankl–Rödl theorem (Erdős Problem 59)"
+  description: >-
+    A formal proof that if H is not bipartite, the number of labelled graphs
+    on n vertices which do not contain H is at most 2^((1 + ε) ex(n, H)) for
+    every ε > 0 and all large n, stated as erdos_59.variants.erdos_frankl_rodl
+    in google-deepmind/formal-conjectures. The proof uses Szemerédi's
+    regularity lemma from Mathlib, an embedding lemma for complete
+    equipartite graphs into uniform dense pairs, and Turán's theorem.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C30"]
+
+sources:
+  - title: "The asymptotic number of graphs not containing a fixed subgraph and a problem for hypergraphs having no exponent"
+    authors:
+      - "Paul Erdős"
+      - "Péter Frankl"
+      - "Vojtěch Rödl"
+    type: "article"
+    location: "Graphs and Combinatorics 2 (1986), 113-121"
+    relationship: "independently-proves"
+    note: >-
+      The main theorem of the paper is the statement proved here. The paper
+      was not consulted; the proof follows the standard regularity-lemma
+      argument (approximate an H-free graph by a blow-up of a K_{r+1}-free
+      reduced graph, where r + 1 is the chromatic number of H, and count),
+      which may differ from the paper's in its details.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #59"
+    type: "web page"
+    location: "https://www.erdosproblems.com/59"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 59 (erdos_59.variants.erdos_frankl_rodl)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/59.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement. Its numFree is repeated verbatim in
+      Challenge.lean. The lemma card_edgeFinset_completeBipartiteGraph is
+      adapted from Erdos742.complete_bipartite_edge_count of the same
+      repository.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos59.lean"
+    relationship: "independent"
+    note: >-
+      Proves the main statement erdos_59 and the Morris–Saxton variant (the
+      negative answer for C_6), not the Erdős–Frankl–Rödl bound proved here.
+
+status:
+  scope: >-
+    The advertised statement is proved in full, as stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code CLI with the Aquifer MCP server (search over stored Lean
+        results, elaboration of files against Lean 4 v4.36.0 + Mathlib, final
+        compile and axiom audit); the proof was split into eight sections each
+        filled by a subagent.
+      cost:
+        wall_time: "about one working day (2026-12-03), plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent chose the target statement by a fixed rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), planned the proof, wrote all Lean code and
+        checked it.
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. General lemmas on uniform pairs and blow-ups were kept as
+    reusable entries there; this repository depends on Mathlib only.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was checked against formal-conjectures in Lean: with the
+    definition of Challenge.lean copied next to formal-conjectures' Erdős 59
+    file, numFree H n = Erdos59.numFree H n holds by rfl and the advertised
+    statement is equivalent to erdos_59.variants.erdos_frankl_rodl by
+    Iff.rfl. No human mathematical review of the proof has been done; Lean's
+    kernel checks it.
+
+alignment:
+  namespace: "Erdos59EFR"
+  statements:
+    - source: "Erdős–Frankl–Rödl 1986 (for non-bipartite H, the number of H-free graphs on n vertices is 2^((1 + o(1)) ex(n, H)))"
+      lean: "Erdos59EFR.erdos_frankl_rodl"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_59.variants.erdos_frankl_rodl in formal-conjectures (the upper bound)."
+
+acknowledgements: >-
+  Mathlib (in particular Szemerédi's regularity lemma, the triangle removal
+  lemma's reduced graph, and Turán's theorem); google-deepmind/formal-conjectures
+  for the statement; PalomarTemplate for the repository layout and checks.
